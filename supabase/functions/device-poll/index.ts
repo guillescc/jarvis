@@ -39,13 +39,14 @@ Deno.serve(async (req: Request) => {
 
     if (body.op === "poll") {
       const { data: candidates, error: candidateError } = await supabase.from("tasks")
-        .select("id,kind,payload,owner_id,conversation_id")
+        .select("id,kind,payload,owner_id,conversation_id,requires_approval,approved_at")
         .eq("owner_id", credential.owner_id).eq("status", "queued")
         .or("device_id.is.null,device_id.eq." + deviceId)
         .order("created_at", { ascending: true }).limit(5);
       if (candidateError) throw candidateError;
 
       for (const candidate of candidates ?? []) {
+        if (candidate.requires_approval && !candidate.approved_at) continue;
         if (!["ollama.chat", "health.check", "comfy.status"].includes(candidate.kind)) {
           await supabase.from("tasks").update({ status: "failed", error: "Task kind not enabled on this agent.", completed_at: now })
             .eq("id", candidate.id).eq("status", "queued").eq("owner_id", credential.owner_id);
