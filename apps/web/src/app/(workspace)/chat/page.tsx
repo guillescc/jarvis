@@ -1,5 +1,6 @@
 import {createClient} from "@/lib/supabase/server";
 import {sendMessage,startConversation} from "../actions";
+import {ChatRefresh} from "@/components/chat-refresh";
 type Props={searchParams:Promise<Record<string,string|string[]|undefined>>};
 export default async function ChatPage({searchParams}:Props){
  const params=await searchParams,supabase=await createClient();
@@ -9,6 +10,7 @@ export default async function ChatPage({searchParams}:Props){
  const {data:messages}=selectedId?await supabase.from("messages").select("id,role,content,created_at").eq("conversation_id",selectedId).order("created_at",{ascending:true}).limit(100):{data:[]};
  const {data:tasks}=selectedId?await supabase.from("tasks").select("id,status,result,error").eq("conversation_id",selectedId).order("created_at",{ascending:false}).limit(5):{data:[]};
  return <>
+ <ChatRefresh enabled={Boolean(tasks?.some(t => t.status === "queued" || t.status === "running"))}/>
  <div className="eyebrow">Director / conversation</div><div className="row" style={{justifyContent:"space-between",marginBottom:20}}><div><h1>Chat con Jarvis</h1><p className="subtitle">Una sola interfaz para el Director, el Operador y el Generador.</p></div><form action={startConversation}><button className="button secondary">＋ Nueva conversación</button></form></div>
  {params.error&&<div className="notice">No se pudo completar la operación. Comprueba la conexión e inténtalo de nuevo.</div>}
  {!conversation?<section className="panel"><div className="empty">Crea una conversación para empezar a trabajar con tus modelos locales.</div></section>:<>
