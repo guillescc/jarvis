@@ -168,6 +168,10 @@ def run_agent(config: dict[str, Any]) -> None:
                 except Exception as exc:
                     completion = {"ok": False, "error": str(exc)}
                 call_agent(config, {"op": "complete", "task_id": task["id"], **completion})
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code == 401:
+                raise SystemExit("El token del dispositivo fue rechazado o revocado. Vuelve a emparejar el equipo.") from exc
+            print(f"Conexión Jarvis: {exc}")
         except requests.RequestException as exc:
             print(f"Conexión Jarvis: {exc}")
         time.sleep(delay)
