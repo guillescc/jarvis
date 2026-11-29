@@ -34,8 +34,12 @@ Deno.serve(async (req: Request) => {
     if (!credential) return json({ error: "Unauthorized" }, 401);
 
     const now = new Date().toISOString();
-    await supabase.from("devices").update({ status: "online", last_seen_at: now })
-      .eq("id", deviceId).eq("owner_id", credential.owner_id).neq("status", "revoked");
+    const health = body.health && typeof body.health === "object" ? body.health : {};
+    await supabase.from("devices").update({
+      status: "online",
+      last_seen_at: now,
+      capabilities: health,
+    }).eq("id", deviceId).eq("owner_id", credential.owner_id).neq("status", "revoked");
 
     if (body.op === "poll") {
       const { data: candidates, error: candidateError } = await supabase.from("tasks")
