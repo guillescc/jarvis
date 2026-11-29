@@ -72,27 +72,18 @@ Deno.serve(async (req: Request) => {
       const ok = body.ok === true;
       const result = body.result && typeof body.result === "object" ? body.result : null;
       const errorText = ok ? null : String(body.error ?? "Agent task failed").slice(0, 2000);
-      const { data: task, error: taskError } = await supabase.from("tasks").update({
-        status: ok ? "completed" : "failed", result: ok ? result : null,
-        error: errorText, completed_at: now, updated_at: now,
-      }).eq("id", taskId).eq("device_id", deviceId).eq("owner_id", credential.owner_id)
-        .eq("status", "running").select("id,conversation_id").maybeSingle();
-      if (taskError) throw taskError;
-      if (!task) return json({ error: "Task not found or not owned by this device" }, 404);
-
-      if (ok && task.conversation_id && typeof result?.content === "string" && result.content.length) {
-        const { error: messageError } = await supabase.from("messages").insert({
-          owner_id: credential.owner_id, conversation_id: task.conversation_id,
-          role: "assistant", content: result.content.slice(0, 20000),
-          metadata: { model: result.model ?? null, runtime: result.runtime ?? "local-agent" },
-        });
-        if (messageError) throw messageError;
-      }
-      await supabase.from("task_events").insert({
-        owner_id: credential.owner_id, task_id: taskId, device_id: deviceId,
-        event_type: ok ? "completed" : "failed",
-        payload: { error: errorText, model: result?.model ?? null },
+      const { error: completionError } = await supabase.rpc("complete_agent_task", {
+        p_task_id: taskId,
+        p_device_id: deviceId,
+        p_owner_id: credential.owner_id,
+        p_ok: ok,
+        p_result: result,
+        p_error: errorText,
       });
+      if (completionError) {
+        console.error("Task completion rejected", completionError);
+        return json({ error: "Task not found, not running, or completion was rejected." }, 409);
+      }
       return json({ received: true });
     }
 
