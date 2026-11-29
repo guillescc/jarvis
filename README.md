@@ -51,6 +51,10 @@ Follow apps/desktop-agent/README.md. Pairing uses a one-time code and stores the
 
 Model tags in apps/desktop-agent/config.example.json are defaults, not proof the models are installed. Run ollama list and set exact installed tags. The integrated Ryzen GPU does not provide dedicated NVIDIA VRAM. Confirm total system RAM before attempting DeepSeek R1 32B; use a smaller quant or the configured Qwen fallback if memory is insufficient.
 
+## Web deployment
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Supabase is the database/auth/Edge Functions layer; Next.js still needs a separate web host.
+
 ## Billing
 
 See docs/BILLING.md. No payment provider is selected or activated. Beta access does not require a card.
