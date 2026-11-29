@@ -1,0 +1,9 @@
+{
+  "functions_url": "https://jugplswuzrrmhyvwpzuk.supabase.co/functions/v1",
+  "ollama_url": "http://127.0.0.1:11434",
+  "comfyui_url": "http://127.0.0.1:8188",
+  "director_model": "huihui_ai/deepseek-r1-abliterated:32b-qwen-distill-q4_K_M",
+  "fast_model": "qwen2.5:14b-abliterated",
+  "vision_model": "qwen2.5vl:7b",
+  "poll_seconds": 3
+}
