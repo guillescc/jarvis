@@ -8,6 +8,14 @@ Este agente es el runtime de la PC. Ollama y ComfyUI permanecen ligados a localh
 - La RAM determina el tamaño que puedes cargar. La GPU integrada Ryzen no tiene VRAM dedicada. No se debe asumir que DeepSeek R1 32B va a funcionar hasta comprobar memoria disponible y modelo cuantizado instalado.
 
 ## Instalación
+
+El instalador de PowerShell crea un entorno virtual Python 3.11, instala dependencias y copia la configuración de ejemplo solo si todavía no existe una configuración local:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\\install.ps1
+```
+
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
