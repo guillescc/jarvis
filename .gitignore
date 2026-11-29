@@ -10,5 +10,7 @@ build/
 venv/
 __pycache__/
 *.py[cod]
+apps/desktop-agent/config.json
+apps/desktop-agent/config.local.json
 .DS_Store
 Thumbs.db
