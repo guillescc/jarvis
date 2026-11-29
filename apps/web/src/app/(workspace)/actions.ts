@@ -51,3 +51,13 @@ export async function resolveApproval(formData:FormData){
  if(error) redirect("/approvals?error=resolve");
  revalidatePath("/approvals"); revalidatePath("/dashboard");
 }
+
+export async function revokeDevice(formData:FormData){
+ const {supabase}=await requireUser();
+ const deviceId=String(formData.get("device_id")||"");
+ if(!/^[0-9a-f-]{36}$/i.test(deviceId)) redirect("/devices?error=revoke");
+ const {error}=await supabase.functions.invoke("revoke-device",{body:{device_id:deviceId}});
+ if(error) redirect("/devices?error=revoke");
+ revalidatePath("/devices");
+ redirect("/devices");
+}
