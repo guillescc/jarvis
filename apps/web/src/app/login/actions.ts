@@ -14,7 +14,12 @@ export async function signUp(formData:FormData){
  const email=String(formData.get("email")||"").trim(),password=String(formData.get("password")||"");
  if(!email||password.length<10) redirect("/login?error=signup");
  const supabase=await createClient();
- const {error}=await supabase.auth.signUp({email,password});
+ const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\\/$/,"");
+ const {error}=await supabase.auth.signUp({
+  email,
+  password,
+  options:{emailRedirectTo:siteUrl + "/auth/confirm"}
+ });
  if(error) redirect("/login?error=signup");
  redirect("/login?check=email");
 }
