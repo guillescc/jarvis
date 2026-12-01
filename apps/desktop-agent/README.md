@@ -3,13 +3,13 @@
 Este agente es el runtime de la PC. Ollama y ComfyUI permanecen ligados a localhost; el agente solo inicia conexiones HTTPS salientes a Supabase.
 
 ## Requisitos
-- Windows 10/11 y Python 3.11+.
+- Windows 10/11 y Python 3.13 recomendado (el instalador también acepta 3.14 o 3.11).
 - Ollama en 127.0.0.1:11434; ComfyUI opcional en 127.0.0.1:8188.
 - La RAM determina el tamaño que puedes cargar. La GPU integrada Ryzen no tiene VRAM dedicada. No se debe asumir que DeepSeek R1 32B va a funcionar hasta comprobar memoria disponible y modelo cuantizado instalado.
 
 ## Instalación
 
-El instalador de PowerShell crea un entorno virtual Python 3.11, instala dependencias y copia la configuración de ejemplo solo si todavía no existe una configuración local:
+El instalador de PowerShell detecta Python 3.13, 3.14 o 3.11 (en ese orden) y crea un entorno virtual, instala dependencias y copia la configuración de ejemplo solo si todavía no existe una configuración local:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
@@ -17,7 +17,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 ```
 
 ```powershell
-py -3.11 -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 New-Item -ItemType Directory -Force "$env:APPDATA\JarvisAI"
