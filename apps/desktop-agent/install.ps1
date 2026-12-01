@@ -5,16 +5,24 @@ if (-not $PythonCommand) {
     throw "Python launcher 'py' not found. Install Python 3.11+ from python.org and enable the Python Launcher."
 }
 
-$Version = & py -3.11 --version 2>&1
-if ($LASTEXITCODE -ne 0) {
-    throw "Python 3.11 was not found. Install Python 3.11+ and run this script again."
+$PythonVersion = $null
+foreach ($Candidate in @("3.13", "3.14", "3.11")) {
+    & py "-$Candidate" --version *> $null
+    if ($LASTEXITCODE -eq 0) {
+        $PythonVersion = $Candidate
+        break
+    }
 }
+if (-not $PythonVersion) {
+    throw "Python 3.13, 3.14, or 3.11 was not found. Install Python 3.13 x64 and run this script again."
+}
+$Version = & py "-$PythonVersion" --version
 Write-Host "Using $Version"
 
 $VenvPath = Join-Path $PSScriptRoot ".venv"
 $VenvPython = Join-Path $VenvPath "Scripts\python.exe"
 if (-not (Test-Path $VenvPython)) {
-    & py -3.11 -m venv $VenvPath
+    & py "-$PythonVersion" -m venv $VenvPath
     if ($LASTEXITCODE -ne 0) { throw "Could not create Python virtual environment." }
 }
 
