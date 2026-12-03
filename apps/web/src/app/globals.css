@@ -58,6 +58,8 @@ button { cursor: pointer; }
   border-left: 2px solid transparent; transition: color .18s ease, background .18s ease, border-color .18s ease;
 }
 .nav a:hover { background: rgba(213,255,81,.055); color: var(--text); border-left-color: var(--accent); }
+.nav a.is-active { color: var(--accent); background: rgba(213,255,81,.075); border-left-color: var(--accent); }
+.nav a.is-active .nav-icon { color: var(--accent); }
 .nav-icon { display: inline-grid; place-items: center; width: 18px; color: var(--accent); font-size: 15px; }
 .side-bottom { margin-top: auto; }
 .beta-card {
