@@ -51,6 +51,10 @@ Follow apps/desktop-agent/README.md. Pairing uses a one-time code and stores the
 
 Model tags in apps/desktop-agent/config.example.json are defaults, not proof the models are installed. Run ollama list and set exact installed tags. The integrated Ryzen GPU does not provide dedicated NVIDIA VRAM. Confirm total system RAM before attempting DeepSeek R1 32B; use a smaller quant or the configured Qwen fallback if memory is insufficient.
 
+## Authentication
+
+Email/password sign-in and Google OAuth are implemented with Supabase Auth SSR and a PKCE callback. To enable Google, follow [docs/GOOGLE_SIGN_IN.md](docs/GOOGLE_SIGN_IN.md). The Google provider remains disabled until its Client ID and Client Secret are configured in the Supabase dashboard.
+
 ## Web deployment
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Supabase is the database/auth/Edge Functions layer; Next.js still needs a separate web host.
