@@ -23,3 +23,21 @@ export async function signUp(formData:FormData){
  if(error) redirect("/login?error=signup");
  redirect("/login?check=email");
 }
+
+export async function signInWithGoogle(formData:FormData){
+ const rawNext=String(formData.get("next")||"/dashboard");
+ const next=rawNext.startsWith("/")&&!rawNext.startsWith("//")?rawNext:"/dashboard";
+ const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000").replace(/\/$/,"");
+ const callbackUrl=new URL("/auth/callback",siteUrl);
+ callbackUrl.searchParams.set("next",next);
+ const supabase=await createClient();
+ const {data,error}=await supabase.auth.signInWithOAuth({
+  provider:"google",
+  options:{
+   redirectTo:callbackUrl.toString(),
+   queryParams:{prompt:"select_account"}
+  }
+ });
+ if(error||!data.url) redirect("/login?error=google");
+ redirect(data.url);
+}
